@@ -1,0 +1,11 @@
+[2026-03-11 19:37:07] PREVIEW iniciado | {"mes":3,"ano":2026,"refDate":"2026-03-31"}
+[2026-03-11 19:37:07] PREVIEW concluído | {"rows":2}
+[2026-03-11 19:37:15] GERAR iniciado | {"mes":3,"ano":2026,"refDate":"2026-03-31","pacientesCount":1}
+[2026-03-11 19:37:15] Processando paciente | {"idPaciente":4,"mes":3,"ano":2026}
+[2026-03-11 19:37:15] Criando fatura | {"idPaciente":4,"qtd":1,"valorSessao":300,"valorTotal":300,"dataVencimento":"2026-04-20"}
+[2026-03-11 19:37:15] Erro paciente | {"idPaciente":4,"erro":"SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '4-2026-3' for key 'uq_fatura_paciente_competencia'"}
+[2026-03-11 19:37:15] GERAR concluído | {"created":0,"errosCount":1}
+[2026-03-11 19:37:15] PREVIEW iniciado | {"mes":3,"ano":2026,"refDate":"2026-03-31"}
+[2026-03-11 19:37:15] PREVIEW concluído | {"rows":2}
+[2026-03-11 19:55:06] Iniciando faturamento livre 3/2026 | {"pacientes":["2"]}
+[2026-03-11 19:55:06] Erro Paciente 2 | {"msg":"SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '2-2026-3' for key 'uq_fatura_paciente_competencia'"}

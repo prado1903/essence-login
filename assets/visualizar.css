@@ -1,0 +1,120 @@
+/* ===== VISUALIZAR CLIENTE: HERO + CHIPS + DADOS ===== */
+
+/* HERO: grid para foto ocupar 2 linhas */
+.patient-hero{
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  row-gap: 12px;
+  align-items: start;
+}
+
+/* Linha 1: nome/status + ações */
+.patient-hero .hero-main-row{
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Foto na coluna 1, ocupando 2 linhas */
+.patient-hero .hero-left{
+  display: contents;
+}
+
+.patient-hero .hero-avatar,
+.patient-hero .hero-avatar-placeholder{
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 100px;
+  height: 100px;
+  border-radius: 22px;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.10);
+}
+
+.patient-hero .hero-avatar-placeholder{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 26px;
+  color: #fff;
+}
+
+/* Nome/status alinhados à esquerda */
+.patient-hero .hero-title-box{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.patient-hero .hero-name{
+  margin: 0;
+  text-align: left;
+}
+
+/* Linha 2: chips começando ao lado da foto */
+.patient-hero .hero-chips-grid{
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+/* Chips alinhados à esquerda, sem ocupar 100% */
+.patient-hero .hero-chips-grid .chip{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-start;
+  width: auto;
+  min-width: 0;
+}
+
+.patient-hero .hero-chips-grid .chip strong{
+  margin-right: 6px;
+}
+
+/* Dados: 4 cards por linha */
+.info-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.info-box{
+  height: 100%;
+}
+
+/* Responsivo */
+@media (max-width: 1200px){
+  .patient-hero .hero-chips-grid{ grid-template-columns: repeat(3, 1fr); }
+  .info-grid{ grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px){
+  .patient-hero .hero-chips-grid{ grid-template-columns: repeat(2, 1fr); }
+  .info-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px){
+  .patient-hero{ display: block; }
+  .patient-hero .hero-avatar,
+  .patient-hero .hero-avatar-placeholder{
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+  }
+  .patient-hero .hero-chips-grid{ grid-template-columns: 1fr; }
+  .info-grid{ grid-template-columns: 1fr; }
+}

@@ -1,0 +1,64 @@
+/* ===== VISUALIZAR CLIENTE ===== */
+
+/* HERO */
+section.card.patient-hero{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:10px;align-items:center;padding:12px 16px}
+section.card.patient-hero .hero-photo{grid-column:1;grid-row:1 / span 2;display:flex;align-items:center;justify-content:flex-start}
+section.card.patient-hero .hero-avatar,section.card.patient-hero .hero-avatar--placeholder{width:96px;height:96px;border-radius:18px;object-fit:cover;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10)}
+section.card.patient-hero .hero-avatar--placeholder{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff}
+
+/* Linha 1 */
+section.card.patient-hero .patient-hero-top{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:16px}
+section.card.patient-hero .hero-title-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+section.card.patient-hero .hero-title{margin:0}
+.hero-inline-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Linha 2: chips com largura AUTO (não grid) */
+section.card.patient-hero .hero-chips{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:8px;width:100%;margin:0}
+
+/* Chip */
+.chip{display:inline-flex;align-items:center;gap:8px;justify-content:flex-start;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);width:auto;max-width:100%}
+.chip strong{font-weight:800}
+.chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Botões do hero: mesmo tamanho e espaçados */
+.patient-actions{display:flex;gap:10px;align-items:center}
+.patient-actions .btn{min-width:130px;text-align:center}
+
+/* Grid de cards */
+.patient-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%}
+.info-section{min-width:0}
+.info-section.full-width{grid-column:1 / -1}
+
+/* DL: label direita + ":" */
+.dl-2col{display:grid;grid-template-columns:180px 1fr;gap:8px 14px;margin:0}
+.dl-2col dt{text-align:right;font-weight:800;opacity:.9}
+.dl-2col dt::after{content:":"}
+.dl-2col dd{margin:0;text-align:left}
+
+/* Tabelas internas */
+.table-wrap{overflow:auto}
+.table-mini{width:100%;border-collapse:collapse}
+.table-mini th,.table-mini td{padding:10px 10px;border-bottom:1px solid rgba(0,0,0,.08);text-align:left;vertical-align:top}
+.table-mini th{font-weight:900;white-space:nowrap}
+.table-mini td{white-space:nowrap}
+.table-mini td.cell-wrap{white-space:normal}
+
+/* Atendimentos em stack */
+.atendimentos-stack{display:flex;flex-direction:column;gap:14px}
+.entry-body ul{margin:8px 0 8px 18px}
+.entry-body p{margin:6px 0}
+
+/* Responsivo */
+@media (max-width: 1100px){
+  .patient-info-grid{grid-template-columns:1fr}
+  .dl-2col{grid-template-columns:150px 1fr}
+}
+@media (max-width: 768px){
+  section.card.patient-hero{display:block;padding:20px}
+  section.card.patient-hero .hero-avatar,section.card.patient-hero .hero-avatar--placeholder{width:64px;height:64px;border-radius:16px}
+  .dl-2col{grid-template-columns:1fr}
+  .dl-2col dt{text-align:left}
+  .dl-2col dt::after{content:":"}
+  .patient-actions{flex-wrap:wrap}
+  .patient-actions .btn{min-width:0;flex:1}
+}
